@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iLibCPR</title>
+    <link rel="stylesheet" href="./iLibCPR/iLibCPR.css">
+    <script src="./iLibCPR/iLibCPR.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #ffffff, #ffe8e8);
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px
+            ;
+        }
+
+        button, select {
+            font-size: 12px;
+            padding: 6px;
+            color: black;
+            outline: none;
+            border: 2px solid rgb(255, 79, 79);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s ease-in;
+            background-color: white;
+        }
+
+        button:hover {
+            background-color: rgb(255, 79, 79);
+            color: white;
+        }
+        
+        .tablecont {
+            width: 800px;
+            position: relative;
+        }
+
+
+    </style>
+</head>
+
+<body>
+    <button onclick="loaderApp()">SHow Loader</button>
+    <select name="snackid" id="snackid">
+        <option value="no">Snackbar Type</option>
+        <option value="danger">danger</option>
+        <option value="info">info</option>
+        <option value="warning">warning</option>
+        <option value="success">success</option>
+    </select>
+    <button onclick="showSnackbar()">SHow Snackbar</button>
+    
+    <div class="tablecont">
+        <table id="inter_table">
+            <caption>Interactive Table Show</caption>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Company</th>
+                    <th>Contact</th>
+                    <th>Country</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Alfreds Futterkiste</td>
+                    <td>Maria Anders</td>
+                    <td>Germany</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Berglunds snabbköp</td>
+                    <td>Christina Berglund</td>
+                    <td>Sweden</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Centro comercial Moctezuma</td>
+                    <td>Francisco Chang</td>
+                    <td>Mexico</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Ernst Handel</td>
+                    <td>Roland Mendel</td>
+                    <td>Austria</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Island Trading</td>
+                    <td>Helen Bennett</td>
+                    <td>UK</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Königlich Essen</td>
+                    <td>Philip Cramer</td>
+                    <td>Germany</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Laughing Bacchus Winecellars</td>
+                    <td>Yoshi Tannamuri</td>
+                    <td>Canada</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Magazzini Alimentari Riuniti</td>
+                    <td>Giovanni Rovelli</td>
+                    <td>Italy</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>North/South</td>
+                    <td>Simon Crowther</td>
+                    <td>UK</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Paris spécialités</td>
+                    <td>Marie Bertrand</td>
+                    <td>France</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <script>
+        var iLib = new iLibCPR();
+        var snackType = document.getElementById('snackid');
+        function showSnackbar() {
+            iLib.snackbar('Custom Snackbar', snackType.value);
+        }
+
+        function loaderApp() {
+            iLib.showLoader("Loading--!");
+            iLib.snackbar('To Close the loader refresh the page', 'info');
+        }
+
+        var itableObject = new iTable();
+        itableObject.iTableExp("inter_table");
+    </script>
+</body>
+
+</html>

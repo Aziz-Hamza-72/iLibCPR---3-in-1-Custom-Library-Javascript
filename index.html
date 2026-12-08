@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beta Ray Bill</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            padding: 0px;
+            margin: 0px;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            height: 100vh;
+            background-color: #ddddddaa;
+        }
+
+        .container .nav {
+            width: 100%;
+            height: 7%;
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #008cff;
+
+        }
+
+        .nav .logo {
+            font-size: 20px;
+            padding: 5px;
+            margin-left: 20px;
+            font-family: forte;
+            color: white;
+        }
+
+        .logo span {
+            font-family: forte;
+        }
+
+        .nav .buttons {
+            margin-right: 20px;
+            display: flex;
+            flex-direction: row;
+        }
+
+        .buttons .btnsWrap {
+            display: flex;
+            flex-direction: row;
+            padding: 2px;
+            border-radius: 5px;
+            border: 1px solid white;
+            margin-right: 3px;
+        }
+
+        .buttons .btnsWrap .links {
+
+            width: 20px;
+            height: 20px;
+            text-decoration: none;
+            margin: 3px;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            background-color: transparent;
+
+        }
+
+        #twowayIcon {
+            fill: white;
+        }
+
+        #twowayIcon2 {
+            fill: white;
+        }
+
+        #onewayIcon {
+            fill: white;
+        }
+
+        #refresher {
+            stroke: white;
+        }
+
+        #tabularBtn {
+            display: none;
+        }
+
+        .container .views {
+            width: 100%;
+            height: 93%;
+            position: relative;
+
+            top: 0px;
+        }
+
+        .viewsWrap {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: row;
+            position: relative;
+        }
+
+        .codeSide,
+        .viewSide {
+            position: relative;
+            width: 50%;
+            height: 100%;
+            border: 1px solid #aaa;
+        }
+
+        .SideArea {
+            width: 100%;
+            height: 100%;
+        }
+
+        #codeArea {
+            border: none;
+            outline: none;
+            padding: 10px;
+            padding-left: 30px;
+            font-size: 18px;
+            font-family: 'Courier New', Courier, monospace;
+            color: black;
+            resize: none;
+            background-color: transparent;
+        }
+
+        .viewsNav {
+            position: relative;
+            width: 100%;
+            height: auto;
+            padding: 5px;
+            font-size: 10px;
+            color: white;
+            background-color: #555555;
+            text-align: center;
+        }
+
+        footer {
+            width: 100%;
+            height: auto;
+            position: relative;
+            margin: auto;
+            margin-bottom: 0;
+            background-color: white;
+            border-top: 3px solid #008cff;
+            padding: 8px 20px;
+            font-size: 11px;
+            color: #555555;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: left;
+        }
+
+        .forbig {
+            display: block;
+        }
+
+        .forsmall {
+            display: none;
+        }
+
+        @media only screen and (max-width: 600px) {
+            .forbig {
+                display: none;
+            }
+
+            .forsmall {
+                display: block;
+            }
+        }
+
+        /* for the khaberdar box  */
+
+        #khaberdar {
+            width: 100%;
+            height: 100vh;
+            position: fixed;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.01);
+            top: 0px;
+            display: none;
+            left: 0px;
+            cursor: default;
+        }
+
+        .khaberdarCont {
+            margin: 15% auto;
+            /* 15% from the top and centered */
+            width: 50%;
+            border-radius: 5px 5px 5px 5px;
+            box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.4);
+            -webkit-animation: fadein 0.1s;
+            animation: fadein 0.1s;
+        }
+
+        /* Animations to fade the snackbar in and out */
+
+        @-webkit-keyframes fadein {
+            from {
+                -webkit-transform: scale(0);
+            }
+
+            to {
+                -webkit-transform: scale(1);
+            }
+        }
+
+        @keyframes fadein {
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .khaberdarCont .khabNav {
+            width: 100%;
+            height: auto;
+            position: relative;
+            top: 0px;
+            margin: auto;
+            background: #008cff;
+            padding: 10px 0px;
+            border-radius: 5px 5px 0px 0px;
+            border: none;
+        }
+
+        .khaberdarCont .khabNav>.khabCancel {
+            width: 20px;
+            height: 20px;
+            position: relative;
+            margin-left: 15px;
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            text-align: center;
+            font-size: 16px;
+            background: #555;
+            box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        .khaberdarCont .khabNav>.khabCancel:hover {
+            background: rgba(255, 0, 0, 0.6);
+            color: white;
+        }
+
+        .khabmain {
+            width: 99.9%;
+            height: auto;
+            position: relative;
+            background: white;
+            border: none;
+            margin: auto;
+            border-radius: 0px 0px 5px 5px;
+        }
+
+        .khabmain .textandkhabLogo {
+            width: 100%;
+            height: auto;
+
+            position: relative;
+            color: #555555;
+            font-size: 25px;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            font-weight: 700;
+            padding: 60px;
+            text-align: center;
+            font-family: forte;
+        }
+
+        .khabmain .khabBTns {
+            width: 100%;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding: 20px 0px 20px 0px;
+        }
+
+        .ehllo {
+            flex: 1;
+        }
+
+        .khabmain .khabBTns button {
+            position: relative;
+            border: none;
+            padding: 6px 50px;
+            color: #eee;
+            font-size: 18px;
+            font-family: calibri;
+            float: right;
+            right: 20px;
+            margin-right: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #008cff;
+        }
+
+        .khabmain .khabBTns button:active {
+
+            box-shadow: var(--innerBoxshadow);
+        }
+
+        @media only screen and (max-width: 765px) {
+            .khaberdarCont {
+                width: 80%;
+            }
+
+            .khabmain .textandkhabLogo {
+                background-image: none;
+                text-align: center;
+                padding: 20px 0px 30px 0px;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- for the navigation of the page -->
+        <div class="nav">
+            <div class="logo"><span class="forbig">Beta Ray Bill</span> <span class="forsmall">BRB</span></div>
+            <div class="buttons">
+                <!-- for theonly tabs of view tabular  -->
+                <div class="btnsWrap" id="tabularBtn">
+                    <a href="javascript:void(0)" onclick="showcode()" class="links" id="codebtnfortab"
+                        title="Show Code of HTML"
+                        style="border-radius: 3px 0px 0px 3px; width: auto; height: auto;padding: 5px;">
+                        HTML
+                    </a>
+                    <a href="javascript:void(0)" onclick="showview()" class="links" id="viewbtnfortab"
+                        title="Show View of HTML"
+                        style="border-radius: 0px 3px 3px 0px; width: auto; height: auto;padding: 5px;">
+                        View
+                    </a>
+                </div>
+                <div class="btnsWrap">
+                    <a href="javascript:void(0)" onclick="refreshbtn()" class="links" title="Refresh">
+                        <svg width="20" height="20">
+                            <g id="refresher" transform="scale(0.6)">
+                                <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+                                    <path
+                                        d="M5,19L5,22Q5,25,8,25L22,25Q25,25,25,22L25,8Q25,5,22,5L8,5Q5,5,5,8L5,15M0,10L5,15L10,10" />
+                                </g>
+                            </g>
+                        </svg>
+                    </a>
+                </div>
+                <div class="btnsWrap">
+                    <a href="javascript:void(0)" class="links" onclick="twowayVertical()"
+                        title="Two Way Horizental Views" style="border-radius: 3px 0px 0px 3px; ">
+                        <svg width="20" height="20">
+                            <g id="twowayIcon">
+                                <rect width="8" height="18" x="1" y="1" />
+                                <rect width="8" height="18" x="12" y="1" />
+                            </g>
+                        </svg>
+                    </a>
+                    <a href="javascript:void(0)" class="links" title="Two Way vertical Views"
+                        onclick="twowayHorizental()">
+                        <svg width="20" height="20">
+                            <g id="twowayIcon2">
+                                <rect width="18" height="8" x="1" y="1" />
+                                <rect width="18" height="8" x="1" y="12" />
+                            </g>
+                        </svg>
+                    </a>
+                    <a href="javascript:void(0)" class="links" onclick="tabularviews()" title="Tabular Views"
+                        style="border-radius: 0px 3px 3px 0px;">
+                        <svg width="20" height="20">
+                            <g id="onewayIcon">
+                                <rect width="6" height="2" x="1" y="1" />
+                                <rect width="4" height="2" x="8" y="1" />
+                                <rect width="18" height="15" x="1" y="4" />
+                            </g>
+                        </svg>
+                    </a>
+
+                </div>
+                <div class="btnsWrap">
+                    <a href="javascript:void(0)" class="links" onclick="copier()" title="Copy All">
+                        <svg width="20" height="20">
+                            <g id="refresher" fill="none" stroke-width="2">
+                                <rect width="8" height="8" x="6" y="6" />
+                                <rect width="16" height="16" x="2" y="2" stroke-dasharray="1" />
+                            </g>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- for the main views of the page -->
+
+        <div class="views">
+            <div class="viewsWrap">
+                <div class="codeSide">
+                    <div class="viewsNav">
+                        HTML Editor
+                    </div>
+                    <textarea class="SideArea" id="codeArea" onkeyup="coderesultShowingLive()">
+                        <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iLibCPR</title>
+    <link rel="stylesheet" href="./iLibCPR/iLibCPR.css">
+    <script src="./iLibCPR/iLibCPR.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+
+        body {
+            background: linear-gradient(180deg, #ffffff, #ffe8e8);
+            width: 100%;
+            height: auto;
+            padding: 150px 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px
+            ;
+        }
+
+        button, select {
+            font-size: 12px;
+            padding: 6px;
+            color: black;
+            outline: none;
+            border: 2px solid rgb(255, 79, 79);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s ease-in;
+            background-color: white;
+        }
+
+        button:hover {
+            background-color: rgb(255, 79, 79);
+            color: white;
+        }
+        
+        .tablecont {
+            width: 800px;
+            position: relative;
+        }
+
+
+    </style>
+</head>
+
+<body>
+    <button onclick="loaderApp()">SHow Loader</button>
+    <select name="snackid" id="snackid">
+        <option value="no">Snackbar Type</option>
+        <option value="danger">danger</option>
+        <option value="info">info</option>
+        <option value="warning">warning</option>
+        <option value="success">success</option>
+    </select>
+    <button onclick="showSnackbar()">SHow Snackbar</button>
+    
+    <div class="tablecont">
+        <table id="inter_table">
+            <caption>Interactive Table Show</caption>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Company</th>
+                    <th>Contact</th>
+                    <th>Country</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Alfreds Futterkiste</td>
+                    <td>Maria Anders</td>
+                    <td>Germany</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Berglunds snabbköp</td>
+                    <td>Christina Berglund</td>
+                    <td>Sweden</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Centro comercial Moctezuma</td>
+                    <td>Francisco Chang</td>
+                    <td>Mexico</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Ernst Handel</td>
+                    <td>Roland Mendel</td>
+                    <td>Austria</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Island Trading</td>
+                    <td>Helen Bennett</td>
+                    <td>UK</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Königlich Essen</td>
+                    <td>Philip Cramer</td>
+                    <td>Germany</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Laughing Bacchus Winecellars</td>
+                    <td>Yoshi Tannamuri</td>
+                    <td>Canada</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Magazzini Alimentari Riuniti</td>
+                    <td>Giovanni Rovelli</td>
+                    <td>Italy</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>North/South</td>
+                    <td>Simon Crowther</td>
+                    <td>UK</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Paris spécialités</td>
+                    <td>Marie Bertrand</td>
+                    <td>France</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+
+    <script>
+        var iLib = new iLibCPR();
+        var snackType = document.getElementById('snackid');
+        function showSnackbar() {
+            iLib.snackbar('Custom Snackbar', snackType.value);
+        }
+
+        function loaderApp() {
+            iLib.showLoader("Loading--!");
+            iLib.snackbar('To Close the loader refresh the page', 'info');
+        }
+
+        var itableObject = new iTable();
+        itableObject.iTableExp("inter_table");
+    </script>
+</body>
+
+</html>
+                    </textarea>
+                </div>
+                <div class="viewSide">
+                    <div class="viewsNav">
+                        Result Viewer
+                    </div>
+                    <iframe frameborder="0" class="SideArea" id="viewArea"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- for the khber dar alert box  -->
+    <div id="khaberdar">
+        <div class="khaberdarCont">
+            <div class="khabNav">
+                <div class="khabCancel" onclick="document.getElementById('khaberdar').style.display = 'none'">&times;
+                </div>
+            </div>
+            <div class="khabmain">
+                <div class="textandkhabLogo">All will be cleared if Refreshed</div>
+                <div class="khabBTns">
+                    <div class="ehllo"></div>
+                    <div class="ehllo" style="float: right;"><button onclick="refresher()">Yes</button>
+                        <button onclick="closebtn()">No</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+
+
+    <script>
+
+        var tabularbtns = document.getElementById('tabularBtn');
+        var codeSide = document.querySelector('.codeSide');
+        var viewSide = document.querySelector('.viewSide');
+        var viewsWrap = document.querySelector('.viewsWrap');
+        var codebtn = document.getElementById('codebtnfortab');
+        var viewbtn = document.getElementById('viewbtnfortab');
+        function twowayHorizental() {
+            viewSide.style.position = "relative";
+            codeSide.style.position = "relative";
+            viewSide.style.width = '100%';
+            codeSide.style.width = '100%';
+            viewSide.style.height = '50vh';
+            codeSide.style.height = '50vh';
+            viewSide.style.display = 'block';
+            codeSide.style.display = 'block';
+            viewsWrap.style.flexDirection = 'column';
+            tabularbtns.style.display = 'none';
+        }
+
+        function twowayVertical() {
+            viewSide.style.position = "relative";
+            codeSide.style.position = "relative";
+            viewSide.style.width = '50%';
+            codeSide.style.width = '50%';
+            viewSide.style.height = '100vh';
+            codeSide.style.height = '100vh';
+            viewSide.style.display = 'block';
+            codeSide.style.display = 'block';
+            viewsWrap.style.flexDirection = 'row';
+            tabularbtns.style.display = 'none';
+        }
+
+        function tabularviews() {
+            tabularbtns.style.display = 'block';
+            viewSide.style.position = "absolute";
+            codeSide.style.position = "absolute";
+            viewSide.style.width = '100%';
+            codeSide.style.width = '100%';
+            viewSide.style.height = '100vh';
+            codeSide.style.height = '100vh';
+            viewSide.style.display = 'none';
+            codeSide.style.display = 'block';
+            codebtn.style.background = 'white';
+            codebtn.style.color = "#008cff";
+            viewbtn.style.background = 'transparent';
+            viewbtn.style.color = "white";
+        }
+
+        function showcode() {
+            codebtn.style.background = 'white';
+            codebtn.style.color = "#008cff";
+            viewbtn.style.background = 'transparent';
+            viewbtn.style.color = "white";
+            viewSide.style.display = 'none';
+            codeSide.style.display = 'block';
+        }
+
+        function showview() {
+            viewbtn.style.background = 'white';
+            viewbtn.style.color = "#008cff";
+            codebtn.style.background = 'transparent';
+            codebtn.style.color = "white";
+            codeSide.style.display = 'none';
+            viewSide.style.display = 'block';
+        }
+
+        function coderesultShowingLive() {
+            const text1 = document.getElementById('codeArea');
+            const result = document.getElementById('viewArea');
+            const x = text1.value;
+            const ifrw = (result.contentWindow) ? result.contentWindow : (result.contentDocument.document) ? result.contentDocument.document : result.contentDocument;
+            ifrw.document.open();
+            ifrw.document.write(x);
+            ifrw.document.close();
+        }
+
+        function copier() {
+            /* Get the text field */
+            var copyText = document.getElementById("codeArea");
+
+            /* Select the text field */
+            copyText.select();
+
+            /* Copy the text inside the text field */
+            document.execCommand("copy");
+
+            /* Alert the copied text */
+            alert("Your code is copied.");
+        }
+
+        function refreshbtn() {
+            document.getElementById('khaberdar').style.display = 'block';
+        }
+
+        function closebtn() {
+            document.getElementById('khaberdar').style.display = 'none';
+        }
+
+        function refresher() {
+            location.reload();
+        }
+    </script>
+</body>
+
+</html>
